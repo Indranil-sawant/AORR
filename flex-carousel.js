@@ -497,14 +497,19 @@ export function initFlexCarousel(container, options = {}) {
   // Mobile-aware effective settings
   const getEffectiveSettings = () => {
     const isMobile = width < 768;
-    const cardHFrac = isMobile ? Math.min(0.62, settings.cardHeight + 0.08) : settings.cardHeight;
+    const cardHFrac = isMobile ? Math.min(0.46, settings.cardHeight) : settings.cardHeight;
     container.style.setProperty('--flex-carousel-half', `${Math.min(Math.max(cardHFrac, 0.05), 1) * 50}%`);
     return {
       ...settings,
       cardHeight: cardHFrac,
-      gap: isMobile ? Math.max(10, settings.gap - 2) : settings.gap,
-      lensWidth: isMobile ? Math.max(settings.lensWidth, 0.88) : settings.lensWidth,
-      lensHeight: isMobile ? Math.min(settings.lensHeight, 0.92) : settings.lensHeight
+      fit: isMobile ? 'portrait' : settings.fit,
+      gap: isMobile ? 14 : settings.gap,
+      radius: isMobile ? Math.max(settings.radius, 12) : settings.radius,
+      tilt: isMobile ? 0 : settings.tilt,
+      lensWidth: isMobile ? 0.72 : settings.lensWidth,
+      lensHeight: isMobile ? Math.max(1.35, (cardHFrac * height * 1.25) / Math.max(width, 1)) : settings.lensHeight,
+      bend: isMobile ? Math.min(settings.bend, 0.22) : settings.bend,
+      reach: isMobile ? 0.22 : settings.reach
     };
   };
 

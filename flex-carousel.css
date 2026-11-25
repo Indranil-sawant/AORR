@@ -151,14 +151,20 @@
 
 @media (max-width: 768px) {
   .flex-carousel__caption {
-    top: calc(50% + var(--flex-carousel-half, 28%) * var(--flex-carousel-lift, 1) + 12px);
+    top: calc(50% + var(--flex-carousel-half, 23%) * var(--flex-carousel-lift, 1) + 26px);
+    padding: 8px 16px;
   }
   .flex-carousel__title {
-    font-size: 1.15rem;
+    font-size: 1.2rem;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9), 0 1px 4px rgba(0, 0, 0, 0.9);
   }
   .flex-carousel__subtitle {
     font-size: 0.62rem;
     letter-spacing: 0.16em;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+  }
+  .flex-carousel__count {
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
   }
 }
 

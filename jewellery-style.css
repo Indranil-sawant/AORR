@@ -1643,21 +1643,25 @@ button, input, select, textarea {
 }
 
 @media (max-width: 768px) {
+    .jewel-navbar {
+        padding: 14px 0;
+    }
     .jewel-hero--carousel {
-        padding-top: 68px;
-        padding-bottom: 12px;
-        height: 88svh;
-        min-height: 460px;
+        padding-top: 64px;
+        padding-bottom: 16px;
+        height: 92svh;
+        min-height: 520px;
     }
     .hero-carousel-stage {
         height: 100%;
     }
     .hero-carousel-arrow {
-        width: 36px;
-        height: 36px;
+        width: 34px;
+        height: 34px;
+        background: rgba(18, 16, 14, 0.8);
     }
-    .hero-carousel-arrow--prev { left: 10px; }
-    .hero-carousel-arrow--next { right: 10px; }
+    .hero-carousel-arrow--prev { left: 8px; }
+    .hero-carousel-arrow--next { right: 8px; }
     .collection-item.col-span-4,
     .collection-item.col-span-6 { grid-column: span 12; }
     .collection-media { height: 320px !important; }
@@ -1688,12 +1692,13 @@ button, input, select, textarea {
         font-size: 0.8rem;
     }
     .jewel-hero--carousel {
-        height: 82svh;
-        min-height: 420px;
+        height: 90svh;
+        min-height: 480px;
     }
     .hero-carousel-hint {
         font-size: 0.56rem;
         letter-spacing: 0.14em;
+        bottom: 2px;
     }
     .hero-cta-group { flex-direction: column; width: 100%; }
     .hero-cta-group .btn-gold,
