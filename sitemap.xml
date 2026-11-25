@@ -96,4 +96,16 @@
         <priority>0.8</priority>
     </url>
 
+    <!-- 04 Luxury Imitation Jewellery Boutique (Shraddha Kaluskar) -->
+    <url>
+        <loc>https://www.aorr.in/jewellery.html</loc>
+        <lastmod>2026-11-24</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+        <image:image>
+            <image:loc>https://www.aorr.in/images/jewellery/hero-editorial.jpg</image:loc>
+            <image:title>AORR Jewels - Shraddha Kaluskar Luxury Imitation Jewellery</image:title>
+        </image:image>
+    </url>
+
 </urlset>
