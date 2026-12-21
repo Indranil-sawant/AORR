@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // WhatsApp deep link with pre-filled message to Shraddha Kaluskar (+91 8975218910)
         if (modalWhatsAppBtn) {
-            const message = encodeURIComponent(`Hello Shraddha Kaluskar (Director, AORR Jewels), I am interested in inquiring about the "${productName}" from your ${categoryName} collection.`);
+            const message = encodeURIComponent(`Hello Shraddha Kaluskar (Director, Shakti Shree), I am interested in inquiring about the "${productName}" from your ${categoryName} collection.`);
             modalWhatsAppBtn.href = `https://wa.me/918975218910?text=${message}`;
         }
 
@@ -199,4 +199,49 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    // -------------------------------------------------------------------------
+    // 6. Hero Carousel Failsafe (handles file:/// or blocked ES module/WebGL2)
+    // -------------------------------------------------------------------------
+    setTimeout(() => {
+        const mountEl = document.getElementById('heroFlexCarousel');
+        if (!mountEl || mountEl.classList.contains('flex-carousel')) return;
+
+        const fallbackItems = [
+            { src: 'images/jewellery/hero-editorial.jpg', title: 'Royal Rajwadi Kundan' },
+            { src: 'images/jewellery/cat-bridal.jpg', title: 'The Bridal Vision' },
+            { src: 'images/jewellery/sig-pearl-haar.jpg', title: 'Imperial Pearl Haar' },
+            { src: 'images/jewellery/sig-jhumkas.jpg', title: 'Meenakari Jhumkas' },
+            { src: 'images/jewellery/cat-traditional.jpg', title: 'Temple Kasu Mala' },
+            { src: 'images/jewellery/sig-bangles-pair.jpg', title: 'Rose Gold Teardrops' },
+            { src: 'images/jewellery/sig-tennis-choker.jpg', title: 'Solitaire CZ Choker' },
+            { src: 'images/jewellery/gallery-model-editorial.jpg', title: 'Contemporary Chic' }
+        ];
+
+        mountEl.classList.add('flex-carousel', 'flex-carousel--fallback');
+        const track = document.createElement('div');
+        track.className = 'flex-carousel__fallback-track';
+
+        fallbackItems.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'flex-carousel__fallback-card';
+            const img = document.createElement('img');
+            img.src = item.src;
+            img.alt = item.title;
+            img.loading = 'eager';
+            const label = document.createElement('div');
+            label.className = 'flex-carousel__fallback-label';
+            label.textContent = item.title;
+            card.appendChild(img);
+            card.appendChild(label);
+            track.appendChild(card);
+        });
+
+        mountEl.appendChild(track);
+
+        const prevBtn = document.getElementById('heroCarouselPrev');
+        const nextBtn = document.getElementById('heroCarouselNext');
+        if (prevBtn) prevBtn.addEventListener('click', () => track.scrollBy({ left: -280, behavior: 'smooth' }));
+        if (nextBtn) nextBtn.addEventListener('click', () => track.scrollBy({ left: 280, behavior: 'smooth' }));
+    }, 1200);
 });

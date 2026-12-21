@@ -2,7 +2,7 @@
  * FlexCarousel — WebGL2 Liquid-Lens Carousel (Vanilla ES6+ Port using OGL)
  * Adapted from @react-bits/FlexCarousel-JS-CSS for static MPA luxury boutique use.
  */
-import { Renderer, Program, Mesh, Triangle, Plane, Texture, RenderTarget } from 'https://cdn.jsdelivr.net/npm/ogl/+esm';
+import { Renderer, Program, Mesh, Triangle, Plane, Texture, RenderTarget } from './vendor/ogl.js';
 
 const BEND_PRESETS = {
   liquid: {
