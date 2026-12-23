@@ -749,8 +749,13 @@ export function initFlexCarousel(container, options = {}) {
 
   let resizePending = false;
   const applyResize = () => {
-    width = Math.max(1, container.clientWidth);
-    height = Math.max(1, container.clientHeight);
+    const nextW = Math.max(1, container.clientWidth);
+    const nextH = Math.max(1, container.clientHeight);
+    if (layout && Math.abs(nextW - width) <= 1 && Math.abs(nextH - height) <= 1) {
+      return;
+    }
+    width = nextW;
+    height = nextH;
     const pixelBudget = width < 768 ? 2.5e6 : 4.5e6;
     renderer.dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(pixelBudget / (width * height)));
     renderer.setSize(width, height);
@@ -1116,10 +1121,13 @@ export function initFlexCarousel(container, options = {}) {
         const now = performance.now();
         pointer.samples.push({ x, t: now });
         while (pointer.samples.length > 2 && now - pointer.samples[0].t > 100) pointer.samples.shift();
+        dirty = true;
+        start();
       }
+    } else if (!pointer.touch) {
+      dirty = true;
+      start();
     }
-    dirty = true;
-    start();
   };
 
   const onPointerUp = e => {

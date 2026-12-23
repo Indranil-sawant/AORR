@@ -1771,7 +1771,8 @@ button, input, select, textarea {
 }
 
 @media (max-width: 768px) {
-    .jewel-navbar {
+    .jewel-navbar,
+    .jewel-navbar.scrolled {
         padding: 10px 0;
     }
     .jewel-hero--carousel {
