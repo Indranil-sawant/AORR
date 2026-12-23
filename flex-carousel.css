@@ -151,7 +151,7 @@
 
 @media (max-width: 768px) {
   .flex-carousel__caption {
-    top: calc(43% + var(--flex-carousel-half, 32%) * var(--flex-carousel-lift, 1) + 12px);
+    top: calc(45% + var(--flex-carousel-half, 26%) * var(--flex-carousel-lift, 1) + 16px);
     padding: 6px 56px;
   }
   .flex-carousel__title {

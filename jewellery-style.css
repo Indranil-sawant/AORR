@@ -1775,17 +1775,18 @@ button, input, select, textarea {
         padding: 10px 0;
     }
     .jewel-hero--carousel {
-        padding-top: 48px;
-        padding-bottom: 8px;
-        height: 76svh;
-        min-height: 440px;
+        padding-top: 52px;
+        padding-bottom: 12px;
+        height: 100vh;
+        height: 100svh;
+        min-height: 540px;
     }
     .hero-carousel-stage {
         height: 100%;
     }
     .hero-carousel-arrow {
         top: auto;
-        bottom: 42px;
+        bottom: 98px;
         transform: none;
         width: 44px;
         height: 44px;
@@ -1827,11 +1828,12 @@ button, input, select, textarea {
         font-size: 0.78rem;
     }
     .jewel-hero--carousel {
-        height: 74svh;
-        min-height: 420px;
+        height: 100vh;
+        height: 100svh;
+        min-height: 520px;
     }
     .hero-carousel-hint {
-        bottom: 8px;
+        bottom: 68px;
         gap: 8px;
     }
     .hero-mini-btn {

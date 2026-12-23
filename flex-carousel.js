@@ -494,11 +494,11 @@ export function initFlexCarousel(container, options = {}) {
   const focus = { index: -1, pending: -1, t: 0, v: 0, target: 0 };
   let instances = [];
 
-  // Mobile-aware effective settings (larger, prominent central card with minimal top gap)
+  // Mobile-aware effective settings (sized cleanly for 100svh full-screen mobile hero)
   const getEffectiveSettings = () => {
     const isMobile = width < 768;
     const isSmallMobile = width < 400;
-    const cardHFrac = isMobile ? (isSmallMobile ? 0.64 : 0.62) : settings.cardHeight;
+    const cardHFrac = isMobile ? (isSmallMobile ? 0.52 : 0.5) : settings.cardHeight;
     container.style.setProperty('--flex-carousel-half', `${Math.min(Math.max(cardHFrac, 0.05), 1) * 50}%`);
     return {
       ...settings,
@@ -507,10 +507,10 @@ export function initFlexCarousel(container, options = {}) {
       gap: isMobile ? (isSmallMobile ? 10 : 12) : settings.gap,
       radius: isMobile ? Math.max(settings.radius, 12) : settings.radius,
       tilt: isMobile ? 0 : settings.tilt,
-      lensWidth: isMobile ? 0.84 : settings.lensWidth,
-      lensHeight: isMobile ? Math.max(1.5, (cardHFrac * height * 1.32) / Math.max(width, 1)) : settings.lensHeight,
-      bend: isMobile ? Math.min(settings.bend, 0.2) : settings.bend,
-      reach: isMobile ? 0.22 : settings.reach
+      lensWidth: isMobile ? 0.82 : settings.lensWidth,
+      lensHeight: isMobile ? Math.max(1.65, (cardHFrac * height * 1.45) / Math.max(width, 1)) : settings.lensHeight,
+      bend: isMobile ? Math.min(settings.bend, 0.16) : settings.bend,
+      reach: isMobile ? 0.18 : settings.reach
     };
   };
 
@@ -912,7 +912,7 @@ export function initFlexCarousel(container, options = {}) {
     const effects = introEffects();
 
     const homeX = width / 2;
-    const homeY = width < 768 ? height * 0.43 : height / 2;
+    const homeY = width < 768 ? height * 0.45 : height / 2;
     const follow = s.followCursor && pointer.over && !pointer.dragging && !pointer.touch && focus.target === 0;
     const aimX = follow ? pointer.x : homeX;
     const aimY = follow ? pointer.y : homeY;
