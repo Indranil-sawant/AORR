@@ -463,7 +463,7 @@ button, input, select, textarea {
 }
 
 .jewel-navbar.transparent:not(.scrolled) .mobile-toggle span {
-    background-color: #FFFFFF;
+    background-color: var(--gold-light);
 }
 
 .mobile-toggle span:nth-child(1) { top: 2px; }
@@ -473,7 +473,7 @@ button, input, select, textarea {
 .mobile-toggle.active span:nth-child(1) {
     transform: rotate(45deg);
     top: 11px;
-    background-color: var(--text-primary);
+    background-color: var(--gold-light);
 }
 .mobile-toggle.active span:nth-child(2) {
     opacity: 0;
@@ -481,24 +481,28 @@ button, input, select, textarea {
 .mobile-toggle.active span:nth-child(3) {
     transform: rotate(-45deg);
     top: 11px;
-    background-color: var(--text-primary);
+    background-color: var(--gold-light);
 }
 
-/* Mobile Drawer */
+/* Mobile Drawer (Royal Emerald & Gold) */
 .mobile-drawer {
     position: fixed;
     top: 0;
     right: -100%;
     width: 85%;
-    max-width: 400px;
+    max-width: 380px;
     height: 100vh;
-    background: var(--pearl-ivory);
-    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.15);
+    height: 100svh;
+    background: #052414;
+    border-left: 1px solid rgba(212, 175, 55, 0.35);
+    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.45);
     z-index: 1005;
-    padding: 100px 36px 40px;
+    padding: 88px 28px 32px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: 24px;
+    overflow-y: auto;
     transition: right 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -506,16 +510,28 @@ button, input, select, textarea {
     right: 0;
 }
 
+.mobile-drawer .brand-main {
+    color: var(--gold-light) !important;
+}
+
+.mobile-drawer .brand-sub {
+    color: rgba(253, 251, 247, 0.72) !important;
+}
+
 .mobile-nav-links {
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 6px;
 }
 
 .mobile-nav-links .nav-link {
-    font-size: 1.15rem;
-    color: var(--text-primary);
+    font-size: 1rem;
+    color: rgba(253, 251, 247, 0.92);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.14);
 }
 
 .mobile-drawer-backdrop {
@@ -1756,20 +1772,20 @@ button, input, select, textarea {
 
 @media (max-width: 768px) {
     .jewel-navbar {
-        padding: 12px 0;
+        padding: 10px 0;
     }
     .jewel-hero--carousel {
-        padding-top: 62px;
-        padding-bottom: 14px;
-        height: 94svh;
-        min-height: 540px;
+        padding-top: 48px;
+        padding-bottom: 8px;
+        height: 76svh;
+        min-height: 440px;
     }
     .hero-carousel-stage {
         height: 100%;
     }
     .hero-carousel-arrow {
         top: auto;
-        bottom: 52px;
+        bottom: 42px;
         transform: none;
         width: 44px;
         height: 44px;
@@ -1811,8 +1827,8 @@ button, input, select, textarea {
         font-size: 0.78rem;
     }
     .jewel-hero--carousel {
-        height: 92svh;
-        min-height: 510px;
+        height: 74svh;
+        min-height: 420px;
     }
     .hero-carousel-hint {
         bottom: 8px;
