@@ -416,6 +416,27 @@ button, input, select, textarea {
     white-space: nowrap;
 }
 
+.nav-home-btn {
+    padding: 9px 16px;
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    border: 1px solid rgba(243, 217, 139, 0.45);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    white-space: nowrap;
+    transition: var(--transition-fast);
+}
+
+.nav-home-btn:hover {
+    background: rgba(212, 175, 55, 0.2);
+    border-color: var(--gold-light);
+    color: #FFFFFF;
+}
+
 .jewel-navbar.transparent:not(.scrolled) .nav-phone-link {
     color: var(--gold-light);
 }

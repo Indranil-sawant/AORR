@@ -396,6 +396,38 @@ img {
 	display: none !important;
 }
 
+/* Featured Shakti Shree Jewellery Highlight in Navbar */
+.nav-link.nav-highlight-shakti {
+	background: linear-gradient(135deg, #F7E5A3 0%, #D4AF37 55%, #B38722 100%) !important;
+	border: 1px solid #B38722 !important;
+	border-radius: 20px !important;
+	padding: 5px 14px !important;
+	color: #062918 !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.6px;
+	box-shadow: 0 3px 12px rgba(212, 175, 55, 0.3) !important;
+	transition: all 0.25s ease !important;
+	white-space: nowrap;
+}
+
+.nav-link.nav-highlight-shakti::before {
+	content: '✦ ';
+	font-size: 0.75em;
+	margin-right: 2px;
+}
+
+.nav-link.nav-highlight-shakti:hover {
+	background: linear-gradient(135deg, #062918 0%, #0B3C23 100%) !important;
+	color: #F7E5A3 !important;
+	border-color: #D4AF37 !important;
+	box-shadow: 0 4px 14px rgba(6, 41, 24, 0.28) !important;
+	transform: translateY(-1px);
+}
+
+.nav-link.nav-highlight-shakti::after {
+	display: none !important;
+}
+
 /* Hero Section - Light Luxury Multi-Service Portal */
 .hero {
 	min-height: 90vh;
