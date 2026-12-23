@@ -6,24 +6,26 @@
    ========================================================================== */
 
 :root {
-    --bg-primary: #FAF7F2;
-    --bg-secondary: #F4EFE6;
+    --bg-primary: #FAF7EE;
+    --bg-secondary: #F1ECE0;
     --bg-card: #FFFFFF;
-    --bg-dark: #1A1715;
+    --bg-dark: #041E11;
+    --emerald-deep: #062918;
+    --emerald-card: #093520;
     
-    --gold-primary: #C5A059;
-    --gold-dark: #9B7B3B;
-    --gold-light: #EBD9B4;
-    --gold-subtle: rgba(197, 160, 89, 0.12);
-    --gold-border: rgba(197, 160, 89, 0.28);
+    --gold-primary: #D4AF37;
+    --gold-dark: #A67C23;
+    --gold-light: #F3D98B;
+    --gold-subtle: rgba(212, 175, 55, 0.14);
+    --gold-border: rgba(212, 175, 55, 0.35);
     
     --rose-gold: #C48E7E;
     --pearl-ivory: #FDFBF7;
     --warm-white: #FFFFFF;
     
-    --text-primary: #221E1C;
-    --text-secondary: #655E57;
-    --text-muted: #8E857C;
+    --text-primary: #062918;
+    --text-secondary: #3A5043;
+    --text-muted: #5C7265;
     --text-light: #FDFBF7;
     
     --font-serif: 'Cormorant Garamond', Georgia, serif;
@@ -53,6 +55,7 @@
 html {
     scroll-behavior: smooth;
     font-size: 16px;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
@@ -62,7 +65,7 @@ body.jewellery-page {
     background-color: var(--bg-primary);
     color: var(--text-primary);
     line-height: 1.7;
-    overflow-x: hidden;
+    overflow-x: clip;
     position: relative;
 }
 
@@ -252,12 +255,32 @@ button, input, select, textarea {
 }
 
 .jewel-navbar.scrolled {
-    background: rgba(253, 251, 247, 0.96);
+    background: rgba(5, 34, 19, 0.96);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     padding: 14px 0;
-    border-bottom: 1px solid var(--gold-border);
-    box-shadow: 0 8px 30px rgba(34, 30, 28, 0.04);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+    box-shadow: 0 8px 30px rgba(3, 23, 13, 0.35);
+}
+
+.jewel-navbar.scrolled .brand-main {
+    color: var(--gold-light);
+}
+
+.jewel-navbar.scrolled .brand-sub {
+    color: rgba(253, 251, 247, 0.8);
+}
+
+.jewel-navbar.scrolled .nav-link {
+    color: rgba(253, 251, 247, 0.92);
+}
+
+.jewel-navbar.scrolled .nav-phone-link {
+    color: var(--gold-light);
+}
+
+.jewel-navbar.scrolled .mobile-toggle span {
+    background-color: var(--gold-light);
 }
 
 .nav-container {
@@ -269,16 +292,36 @@ button, input, select, textarea {
 
 .brand-identity {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
     text-align: left;
     flex-shrink: 0;
 }
 
+.brand-lotus {
+    color: var(--gold-light);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    filter: drop-shadow(0 2px 10px rgba(212, 175, 55, 0.45));
+}
+
+.brand-lotus svg {
+    width: 42px;
+    height: 42px;
+}
+
+.brand-text-col {
+    display: flex;
+    flex-direction: column;
+}
+
 .brand-main {
     font-family: var(--font-serif);
-    font-size: 1.6rem;
+    font-size: 2.05rem;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     color: var(--text-primary);
     line-height: 1;
     text-transform: uppercase;
@@ -286,17 +329,17 @@ button, input, select, textarea {
 }
 
 .jewel-navbar.transparent:not(.scrolled) .brand-main {
-    color: #FFFFFF;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    color: #FDFBF7;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
 }
 
 .brand-sub {
     font-family: var(--font-display);
-    font-size: 0.62rem;
-    letter-spacing: 0.25em;
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
     text-transform: uppercase;
     color: var(--gold-dark);
-    margin-top: 5px;
+    margin-top: 6px;
     white-space: nowrap;
 }
 
@@ -309,12 +352,12 @@ button, input, select, textarea {
     display: flex;
     align-items: center;
     list-style: none;
-    gap: 28px;
+    gap: 22px;
 }
 
 .nav-link {
     font-family: var(--font-display);
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     font-weight: 500;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -1040,12 +1083,26 @@ button, input, select, textarea {
 }
 
 /* --------------------------------------------------------------------------
-   SECTION 6: Why Choose Us (Minimal Sophisticated Grid)
+   SECTION 6: Why Choose Us (Shakti Shree Royal Emerald & Gold Grid)
    -------------------------------------------------------------------------- */
 .jewel-pillars {
     padding: 100px 0;
-    background: var(--bg-secondary);
+    background: linear-gradient(180deg, #052414 0%, #072E1A 100%);
+    border-top: 1px solid rgba(212, 175, 55, 0.28);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.28);
     position: relative;
+}
+
+.jewel-pillars .section-label {
+    color: var(--gold-light);
+}
+
+.jewel-pillars .section-title {
+    color: #FFFFFF;
+}
+
+.jewel-pillars .section-subtitle {
+    color: rgba(232, 245, 233, 0.8);
 }
 
 .pillars-grid {
@@ -1056,12 +1113,12 @@ button, input, select, textarea {
 }
 
 .pillar-card {
-    background: var(--bg-card);
+    background: var(--emerald-card);
     padding: 36px 20px;
     border-radius: var(--radius-md);
     text-align: center;
-    border: 1px solid var(--gold-border);
-    box-shadow: var(--shadow-subtle);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
     transition: var(--transition-smooth);
     display: flex;
     flex-direction: column;
@@ -1070,20 +1127,20 @@ button, input, select, textarea {
 
 .pillar-card:hover {
     transform: translateY(-6px);
-    box-shadow: var(--shadow-card);
-    border-color: var(--gold-primary);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    border-color: var(--gold-light);
 }
 
 .pillar-icon-box {
     width: 58px;
     height: 58px;
     border-radius: 50%;
-    background: var(--gold-subtle);
-    border: 1px solid var(--gold-primary);
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid rgba(212, 175, 55, 0.5);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--gold-dark);
+    color: var(--gold-light);
     margin-bottom: 20px;
     font-size: 1.3rem;
 }
@@ -1092,14 +1149,14 @@ button, input, select, textarea {
     font-family: var(--font-serif);
     font-size: 1.25rem;
     font-weight: 600;
-    color: var(--text-primary);
+    color: #FFFFFF;
     margin-bottom: 10px;
     line-height: 1.3;
 }
 
 .pillar-desc {
     font-size: 0.85rem;
-    color: var(--text-secondary);
+    color: rgba(232, 245, 233, 0.78);
     line-height: 1.6;
     font-weight: 300;
 }
@@ -1527,7 +1584,7 @@ button, input, select, textarea {
     height: 100vh;
     height: 100svh;
     min-height: 540px;
-    background: radial-gradient(circle at 50% 50%, rgba(197, 160, 89, 0.16) 0%, rgba(26, 23, 21, 0.96) 55%, #12100E 100%);
+    background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.16) 0%, #072B19 52%, #03170D 100%);
     padding-top: 76px;
     padding-bottom: 16px;
 }
@@ -1536,8 +1593,8 @@ button, input, select, textarea {
     position: absolute;
     inset: 0;
     background:
-        radial-gradient(ellipse 60% 40% at 20% 25%, rgba(196, 142, 126, 0.12) 0%, transparent 70%),
-        radial-gradient(ellipse 55% 45% at 80% 70%, rgba(197, 160, 89, 0.12) 0%, transparent 70%);
+        radial-gradient(ellipse 60% 40% at 20% 25%, rgba(212, 175, 55, 0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 55% 45% at 80% 70%, rgba(16, 110, 62, 0.22) 0%, transparent 70%);
     pointer-events: none;
     z-index: 1;
 }
@@ -1593,17 +1650,38 @@ button, input, select, textarea {
 
 .hero-carousel-hint {
     position: absolute;
-    bottom: 6px;
+    bottom: 14px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 5;
-    pointer-events: none;
-    font-family: var(--font-display);
-    font-size: 0.65rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: rgba(235, 217, 180, 0.55);
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
     white-space: nowrap;
+}
+
+.hero-mini-btn {
+    font-family: var(--font-display);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    text-decoration: none;
+    padding: 7px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(243, 217, 139, 0.42);
+    background: transparent;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: var(--transition-fast);
+}
+
+.hero-mini-btn:hover {
+    background: rgba(212, 175, 55, 0.22);
+    border-color: var(--gold-light);
+    color: #FFFFFF;
 }
 
 /* --------------------------------------------------------------------------
@@ -1657,24 +1735,31 @@ button, input, select, textarea {
 
 @media (max-width: 768px) {
     .jewel-navbar {
-        padding: 14px 0;
+        padding: 12px 0;
     }
     .jewel-hero--carousel {
-        padding-top: 64px;
-        padding-bottom: 16px;
-        height: 92svh;
-        min-height: 520px;
+        padding-top: 62px;
+        padding-bottom: 14px;
+        height: 94svh;
+        min-height: 540px;
     }
     .hero-carousel-stage {
         height: 100%;
     }
     .hero-carousel-arrow {
-        width: 34px;
-        height: 34px;
-        background: rgba(18, 16, 14, 0.8);
+        top: auto;
+        bottom: 52px;
+        transform: none;
+        width: 44px;
+        height: 44px;
+        background: rgba(5, 34, 19, 0.88);
+        border-color: rgba(243, 217, 139, 0.5);
     }
-    .hero-carousel-arrow--prev { left: 8px; }
-    .hero-carousel-arrow--next { right: 8px; }
+    .hero-carousel-arrow:hover {
+        transform: scale(1.04);
+    }
+    .hero-carousel-arrow--prev { left: 16px; }
+    .hero-carousel-arrow--next { right: 16px; }
     .collection-item.col-span-4,
     .collection-item.col-span-6 { grid-column: span 12; }
     .collection-media { height: 320px !important; }
@@ -1699,23 +1784,223 @@ button, input, select, textarea {
 
 @media (max-width: 480px) {
     .floating-jewel-wa {
-        bottom: 16px;
-        right: 16px;
-        padding: 10px 16px;
-        font-size: 0.8rem;
+        bottom: 14px;
+        right: 14px;
+        padding: 10px 14px;
+        font-size: 0.78rem;
     }
     .jewel-hero--carousel {
-        height: 90svh;
-        min-height: 480px;
+        height: 92svh;
+        min-height: 510px;
     }
     .hero-carousel-hint {
+        bottom: 8px;
+        gap: 8px;
+    }
+    .hero-mini-btn {
         font-size: 0.56rem;
         letter-spacing: 0.14em;
-        bottom: 2px;
+        padding: 6px 12px;
     }
     .hero-cta-group { flex-direction: column; width: 100%; }
     .hero-cta-group .btn-gold,
     .hero-cta-group .btn-outline { width: 100%; text-align: center; }
-    .brand-main { font-size: 1.35rem; }
-    .brand-sub { font-size: 0.58rem; letter-spacing: 0.25em; }
+    .brand-identity { gap: 10px; }
+    .brand-main { font-size: 1.5rem; letter-spacing: 0.11em; }
+    .brand-sub { font-size: 0.62rem; letter-spacing: 0.19em; margin-top: 4px; }
+    .brand-lotus svg { width: 32px; height: 32px; }
+}
+
+/* --------------------------------------------------------------------------
+   Luxury Enhancements: Atelier Ribbon, 4 Divisions, Filters & Scroll Reveal
+   -------------------------------------------------------------------------- */
+.atelier-ribbon {
+    background: #03170D;
+    border-top: 1px solid rgba(212, 175, 55, 0.35);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+    padding: 14px 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.atelier-ribbon__track {
+    display: flex;
+    width: max-content;
+    gap: 48px;
+    animation: atelierMarquee 36s linear infinite;
+}
+
+.atelier-ribbon__track span {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    white-space: nowrap;
+}
+
+@keyframes atelierMarquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.shakti-divisions {
+    padding: 64px 0 56px;
+    background: linear-gradient(180deg, #052414 0%, #072E1A 100%);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+}
+
+.divisions-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.division-card {
+    background: var(--emerald-card);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-top: 2px solid var(--gold-primary);
+    border-radius: var(--radius-md);
+    padding: 28px 22px;
+    position: relative;
+    transition: var(--transition-smooth);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.division-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    border-color: var(--gold-light);
+}
+
+.division-num {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    color: var(--gold-light);
+    opacity: 0.75;
+}
+
+.division-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    color: var(--gold-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+    transition: var(--transition-fast);
+}
+
+.division-card:hover .division-icon {
+    background: var(--gold-primary);
+    color: #041E11;
+}
+
+.division-card h3 {
+    font-family: var(--font-serif);
+    font-size: 1.38rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    line-height: 1.2;
+}
+
+.division-card p {
+    font-size: 0.85rem;
+    color: rgba(232, 245, 233, 0.78);
+    line-height: 1.55;
+    font-weight: 300;
+}
+
+/* Signature Filter Pills */
+.signature-filters {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 0 auto 36px;
+}
+
+.filter-pill {
+    background: transparent;
+    border: 1px solid var(--gold-border);
+    color: var(--text-secondary);
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 10px 22px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.filter-pill:hover {
+    border-color: var(--gold-primary);
+    color: var(--gold-dark);
+}
+
+.filter-pill.active {
+    background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-dark) 100%);
+    border-color: var(--gold-primary);
+    color: #FFFFFF;
+    box-shadow: 0 6px 18px rgba(155, 123, 59, 0.25);
+}
+
+.product-card.is-filtered-out {
+    display: none;
+}
+
+/* Scroll-Reveal Animation */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 1024px) {
+    .divisions-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .divisions-grid {
+        grid-template-columns: 1fr;
+    }
+    .signature-filters {
+        gap: 8px;
+    }
+    .filter-pill {
+        padding: 8px 16px;
+        font-size: 0.66rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .atelier-ribbon__track {
+        animation: none;
+    }
+    .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 }

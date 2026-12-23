@@ -186,14 +186,60 @@ document.addEventListener('DOMContentLoaded', () => {
     setupFormHandling(modalForm, modalAlert, true);
 
     // -------------------------------------------------------------------------
-    // 5. Gallery Lightbox Preview
+    // 5. Signature Collection Category Filter Tabs
     // -------------------------------------------------------------------------
-    const galleryItems = document.querySelectorAll('.gallery-item');
+    const filterPills = document.querySelectorAll('.filter-pill, .ed-filter-tab');
+    const productCards = document.querySelectorAll('.product-grid .product-card, .ed-catalog__grid .ed-product');
+
+    if (filterPills.length && productCards.length) {
+        filterPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                const filter = pill.getAttribute('data-filter');
+                filterPills.forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+
+                productCards.forEach(card => {
+                    const cat = card.getAttribute('data-category');
+                    if (filter === 'all' || cat === filter) {
+                        card.classList.remove('is-filtered-out');
+                    } else {
+                        card.classList.add('is-filtered-out');
+                    }
+                });
+            });
+        });
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. Smooth Scroll-Reveal Observer
+    // -------------------------------------------------------------------------
+    const revealEls = document.querySelectorAll('.reveal-on-scroll');
+    if (revealEls.length) {
+        if ('IntersectionObserver' in window) {
+            const revealObserver = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+            revealEls.forEach(el => revealObserver.observe(el));
+        } else {
+            revealEls.forEach(el => el.classList.add('is-visible'));
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. Gallery Lightbox Preview
+    // -------------------------------------------------------------------------
+    const galleryItems = document.querySelectorAll('.gallery-item, .ed-archive__item');
     galleryItems.forEach(item => {
         item.addEventListener('click', () => {
             const img = item.querySelector('img');
-            const title = item.querySelector('h5')?.textContent || 'Exquisite Jewellery';
-            const cat = item.querySelector('span')?.textContent || 'AORR Collection';
+            const title = item.querySelector('h4, h5')?.textContent || 'Exquisite Piece';
+            const cat = item.querySelector('.ed-archive__caption span, span')?.textContent || 'Shakti Shree';
             if (img) {
                 openEnquiryModal(title, cat);
             }
@@ -208,14 +254,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!mountEl || mountEl.classList.contains('flex-carousel')) return;
 
         const fallbackItems = [
-            { src: 'images/jewellery/hero-editorial.jpg', title: 'Royal Rajwadi Kundan' },
-            { src: 'images/jewellery/cat-bridal.jpg', title: 'The Bridal Vision' },
-            { src: 'images/jewellery/sig-pearl-haar.jpg', title: 'Imperial Pearl Haar' },
-            { src: 'images/jewellery/sig-jhumkas.jpg', title: 'Meenakari Jhumkas' },
-            { src: 'images/jewellery/cat-traditional.jpg', title: 'Temple Kasu Mala' },
-            { src: 'images/jewellery/sig-bangles-pair.jpg', title: 'Rose Gold Teardrops' },
-            { src: 'images/jewellery/sig-tennis-choker.jpg', title: 'Solitaire CZ Choker' },
-            { src: 'images/jewellery/gallery-model-editorial.jpg', title: 'Contemporary Chic' }
+            { src: 'images/shakti-shree/jewellery/jewel-01.jpg', title: 'Maharashtrian Bridal Suite' },
+            { src: 'images/shakti-shree/jewellery/jewel-03.jpg', title: 'Royal Gold Rani Haar' },
+            { src: 'images/shakti-shree/sarees/saree-03.jpg', title: 'Ivory & Coral Paithani' },
+            { src: 'images/shakti-shree/jewellery/jewel-07.jpg', title: 'Blush Pink CZ Suite' },
+            { src: 'images/shakti-shree/jewellery/jewel-08.jpg', title: 'Heritage Ruby Choker' },
+            { src: 'images/shakti-shree/jewellery/jewel-09.jpg', title: 'Faceted Gold Patlya' },
+            { src: 'images/shakti-shree/sarees/saree-04.jpg', title: 'Peacock Embroidered Paithani' },
+            { src: 'images/shakti-shree/sarees/saree-02.jpg', title: 'Black & Crimson Paithani' }
         ];
 
         mountEl.classList.add('flex-carousel', 'flex-carousel--fallback');

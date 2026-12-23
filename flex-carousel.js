@@ -494,21 +494,22 @@ export function initFlexCarousel(container, options = {}) {
   const focus = { index: -1, pending: -1, t: 0, v: 0, target: 0 };
   let instances = [];
 
-  // Mobile-aware effective settings
+  // Mobile-aware effective settings (larger, prominent central card with visible side previews)
   const getEffectiveSettings = () => {
     const isMobile = width < 768;
-    const cardHFrac = isMobile ? Math.min(0.46, settings.cardHeight) : settings.cardHeight;
+    const isSmallMobile = width < 400;
+    const cardHFrac = isMobile ? (isSmallMobile ? 0.58 : 0.56) : settings.cardHeight;
     container.style.setProperty('--flex-carousel-half', `${Math.min(Math.max(cardHFrac, 0.05), 1) * 50}%`);
     return {
       ...settings,
       cardHeight: cardHFrac,
       fit: isMobile ? 'portrait' : settings.fit,
-      gap: isMobile ? 14 : settings.gap,
+      gap: isMobile ? (isSmallMobile ? 10 : 12) : settings.gap,
       radius: isMobile ? Math.max(settings.radius, 12) : settings.radius,
       tilt: isMobile ? 0 : settings.tilt,
-      lensWidth: isMobile ? 0.72 : settings.lensWidth,
-      lensHeight: isMobile ? Math.max(1.35, (cardHFrac * height * 1.25) / Math.max(width, 1)) : settings.lensHeight,
-      bend: isMobile ? Math.min(settings.bend, 0.22) : settings.bend,
+      lensWidth: isMobile ? 0.84 : settings.lensWidth,
+      lensHeight: isMobile ? Math.max(1.45, (cardHFrac * height * 1.32) / Math.max(width, 1)) : settings.lensHeight,
+      bend: isMobile ? Math.min(settings.bend, 0.2) : settings.bend,
       reach: isMobile ? 0.22 : settings.reach
     };
   };
@@ -1248,7 +1249,9 @@ export function initFlexCarousel(container, options = {}) {
   container.addEventListener('pointerup', onPointerUp);
   container.addEventListener('pointerleave', onPointerLeave);
   container.addEventListener('pointercancel', onPointerCancel);
-  container.addEventListener('wheel', onWheel, { passive: false });
+  if (settings.captureWheel) {
+    container.addEventListener('wheel', onWheel, { passive: false });
+  }
   container.addEventListener('keydown', onKeyDown);
   container.addEventListener('focus', onFocus);
   container.addEventListener('blur', onBlur);
