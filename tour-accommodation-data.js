@@ -148,6 +148,34 @@ const TOUR_ACCOMMODATION_DATA = {
       reviewCount: null,
       tier: 'business'
     }
+  },
+
+  'divine-kashi': {
+    itineraryName: 'Divine Kashi, Prayagraj & Ayodhya Journey (5D/4N)',
+    economy: {
+      nights: 4,
+      hotelCategoryMin: 2,
+      hotelCategoryMax: 3,
+      hotelCategoryLabel: 'Economy Star-Category Hotels',
+      hotelName: null,
+      roomType: 'Single Occupancy AC Room',
+      amenities: ['2N Varanasi + 1N Prayagraj + 1N Ayodhya', 'Breakfast (Days 2–5)', 'Private AC Sedan'],
+      guestRating: null,
+      reviewCount: null,
+      tier: 'economy'
+    },
+    business: {
+      nights: 4,
+      hotelCategoryMin: 3,
+      hotelCategoryMax: 4,
+      hotelCategoryLabel: 'Business Star-Category Hotels',
+      hotelName: null,
+      roomType: 'Single Occupancy AC Room',
+      amenities: ['2N Varanasi + 1N Prayagraj + 1N Ayodhya', 'Breakfast (Days 2–5)', 'Private AC SUV'],
+      guestRating: null,
+      reviewCount: null,
+      tier: 'business'
+    }
   }
 };
 
